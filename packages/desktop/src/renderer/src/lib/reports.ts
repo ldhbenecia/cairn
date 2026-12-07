@@ -11,7 +11,7 @@ const BRACKET_RE = /^\*{0,2}\[\s*\*{0,2}([^\]]+?)\*{0,2}\s*\](?:\([^)]*\))?\*{0,
 // em/en dash 와 ` - ` 동일 취급, 뒤 텍스트에 dash 가 또 나와도 첫 구분자 기준
 const BARE_REPO_RE = /^([A-Za-z][A-Za-z0-9._/-]*)\s+(?:(#\d+)\s+)?[—–-]\s+(.+)$/;
 
-// `cairn desktop: …`·`Acme AdminServer: …` — 영문 1~3 단어 + 콜론 프리픽스
+// `cairn desktop: …`·`Cairn AdminServer: …` — 영문 1~3 단어 + 콜론 프리픽스
 const COLON_REPO_RE = /^([A-Za-z][A-Za-z0-9._/-]*(?:\s[A-Za-z][A-Za-z0-9._/-]*){0,2}):\s+(.+)$/;
 
 // 2-pass — 콜론·bare 패턴은 'fix'·'CMS'·클래스명 같은 일반 프리픽스를 레포로 오인하기 쉬워
@@ -109,7 +109,7 @@ function tokensInOrder(tokens: readonly string[], hay: string): boolean {
   return true;
 }
 
-// 공백·하이픈·대소문자 변형은 정확 일치('Acme Backend' == 'AcmeBackend'), 부분 생략형은 후보 토큰이
+// 공백·하이픈·대소문자 변형은 정확 일치('Cairn Backend' == 'CairnBackend'), 부분 생략형은 후보 토큰이
 // 신뢰 레포명에 순서대로 포함될 때 — 오탐 가드로 2단어 이상 또는 6자 이상만, 복수 매치면 포기
 function matchTrusted(name: string, trusted: ReadonlySet<string>): string | null {
   if (trusted.has(name)) return name;

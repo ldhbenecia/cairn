@@ -61,12 +61,12 @@ describe('renderPeriodDocMarkdown', () => {
       submission: {
         overview: 'x',
         projects: [
-          { name: '[work-account] [AcmeBackend]', items: ['a'] },
+          { name: '[work-account] [CairnBackend]', items: ['a'] },
           { name: '[cairn]', items: ['b'] },
         ],
       },
     });
-    expect(md).toContain('## AcmeBackend\n');
+    expect(md).toContain('## CairnBackend\n');
     expect(md).toContain('## cairn\n');
   });
 

@@ -109,14 +109,10 @@ describe('parseDoneBullet', () => {
 
   it('신뢰 레포명 공백/대소문자 변형 — 정규화 정확 일치로 귀속', () => {
     expect(
-      parseDoneBullet(
-        '2026-07-01',
-        'Acme Backend: 배치 작업 개선',
-        new Set(['AcmeBackend']),
-      ),
+      parseDoneBullet('2026-07-01', 'Cairn Backend: 배치 작업 개선', new Set(['CairnBackend'])),
     ).toEqual({
       date: '2026-07-01',
-      repo: 'AcmeBackend',
+      repo: 'CairnBackend',
       text: '배치 작업 개선',
     });
   });
@@ -125,12 +121,12 @@ describe('parseDoneBullet', () => {
     expect(
       parseDoneBullet(
         '2026-07-01',
-        'Acme AdminServer: 목록 연동',
-        new Set(['AcmeStoreAdminServer']),
+        'Cairn AdminServer: 목록 연동',
+        new Set(['CairnWebAdminServer']),
       ),
     ).toEqual({
       date: '2026-07-01',
-      repo: 'AcmeStoreAdminServer',
+      repo: 'CairnWebAdminServer',
       text: '목록 연동',
     });
   });
@@ -149,12 +145,12 @@ describe('parseDoneBullet', () => {
     expect(
       parseDoneBullet(
         '2026-07-01',
-        'Acme AdminServer: 목록·가드 정합',
-        new Set(['Acme AdminServer']),
+        'Cairn AdminServer: 목록·가드 정합',
+        new Set(['Cairn AdminServer']),
       ),
     ).toEqual({
       date: '2026-07-01',
-      repo: 'Acme AdminServer',
+      repo: 'Cairn AdminServer',
       text: '목록·가드 정합',
     });
     expect(parseDoneBullet('2026-07-01', 'fix: 퀴즈 청킹 보정')).toEqual({
